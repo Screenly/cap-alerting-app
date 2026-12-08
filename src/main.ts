@@ -1,6 +1,7 @@
 import './input.css'
 
 import {
+  setupSentry,
   setupTheme,
   signalReady,
   getTags,
@@ -276,6 +277,7 @@ export async function startApp(): Promise<void> {
 
 if (typeof window !== 'undefined' && typeof document !== 'undefined') {
   window.onload = function () {
+    setupSentry('cap-alerting-app')
     setupErrorHandling()
     startApp()
   }
